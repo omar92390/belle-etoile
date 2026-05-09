@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Association Belle Étoile — Villeneuve-la-Garenne</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Syne', 'sans-serif'],
+                        body:    ['DM Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        marine:    '#060d1f',
+                        'marine-2':'#0c1a35',
+                        cyanLight: '#22d3ee',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Styles personnalisés -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ══════════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════════ -->
+<nav id="navbar" class="fixed w-full z-50 transition-all duration-500 py-2">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+
+            <!-- Logo -->
+            <a href="#accueil" class="flex items-center gap-3 group">
+                <i class="fa-solid fa-star text-cyanLight text-xl star-pulse group-hover:scale-110 transition-transform"></i>
+                <span class="font-display font-bold text-lg tracking-[0.12em] uppercase">Belle Étoile</span>
+            </a>
+
+            <!-- Liens desktop -->
+            <div class="hidden md:flex items-center gap-1">
+                <a href="#accueil"     class="px-4 py-2 text-sm hover:bg-white/5 rounded-lg transition-all">Accueil</a>
+                <a href="#orientation" class="px-4 py-2 text-sm hover:bg-white/5 rounded-lg transition-all">Orientation</a>
+                <a href="#solidaire"   class="px-4 py-2 text-sm hover:bg-white/5 rounded-lg transition-all">Solidaire</a>
+                <a href="#reseau"      class="px-4 py-2 text-sm hover:bg-white/5 rounded-lg transition-all">Réseau VLG</a>
+                <a href="#annuaire"    class="px-4 py-2 text-sm hover:bg-white/5 rounded-lg transition-all">L'Équipe</a>
+            </div>
+
+            <!-- CTA + Toggle thème + Burger -->
+            <div class="flex items-center gap-3">
+
+                <!-- Bouton CTA desktop -->
+                <a href="#orientation" class="hidden md:inline-flex items-center gap-2 btn-glow bg-cyanLight text-marine text-sm font-bold px-5 py-2.5 rounded-full">
+                    <i class="fa-solid fa-calendar-check text-xs"></i> Prendre RDV
+                </a>
+
+                <!-- Toggle Dark / Light (lune / soleil) -->
+                <button id="theme-toggle" aria-label="Changer le thème">
+                    <i id="theme-icon" class="fa-solid fa-moon"></i>
+                </button>
+
+                <!-- Burger mobile -->
+                <button id="burger" class="md:hidden p-2 rounded-lg hover:bg-white/5 transition-colors" aria-label="Menu" aria-expanded="false">
+                    <i id="burger-icon" class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu mobile -->
+    <div id="mobile-menu" class="md:hidden glass border-t" style="border-color: var(--glass-border)">
+        <div class="px-6 py-4 space-y-1">
+            <a href="#accueil"     class="block py-2.5 transition-colors mobile-link">Accueil</a>
+            <a href="#orientation" class="block py-2.5 transition-colors mobile-link">Pôle Orientation</a>
+            <a href="#solidaire"   class="block py-2.5 transition-colors mobile-link">Pôle Solidaire</a>
+            <a href="#reseau"      class="block py-2.5 transition-colors mobile-link">Réseau Étudiants VLG</a>
+            <a href="#annuaire"    class="block py-2.5 transition-colors mobile-link">L'Équipe</a>
+            <a href="#orientation" class="mt-3 block text-center btn-glow bg-cyanLight text-marine font-bold py-3 rounded-full mobile-link">Prendre RDV</a>
+        </div>
+    </div>
+</nav>
+
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section id="accueil" class="hero-bg relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-24 pb-16 overflow-hidden">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="reveal mb-8">
+        <span class="inline-flex items-center gap-2 glass px-4 py-2 rounded-full text-sm text-cyan-300">
+            <span class="w-2 h-2 rounded-full bg-cyanLight animate-pulse"></span>
+            Association fondée en mars 2023 · Villeneuve-la-Garenne (92)
+        </span>
+    </div>
+
+    <h1 class="reveal delay-1 font-display font-extrabold text-5xl sm:text-6xl md:text-7xl lg:text-8xl leading-[1.05] max-w-5xl mb-6">
+        Une orientation<br>
+        <span class="grad-text">choisie,</span><br>
+        pas subie.
+    </h1>
+
+    <p class="reveal delay-2 text-lg md:text-xl max-w-2xl mb-12 leading-relaxed" style="color: var(--text-soft)">
+        L'association étudiante de Villeneuve-la-Garenne qui accompagne les jeunes vers la réussite
+        et s'engage sur le terrain solidaire.
+    </p>
+
+    <div class="reveal delay-3 flex flex-col sm:flex-row gap-4 justify-center mb-16">
+        <a href="#orientation" class="btn-glow bg-cyanLight text-marine font-display font-bold text-base px-8 py-4 rounded-full inline-flex items-center gap-3 hover:-translate-y-0.5 transition-transform">
+            <i class="fa-solid fa-graduation-cap"></i> Pôle Éducation
+        </a>
+        <a href="#solidaire" class="glass font-display font-bold text-base px-8 py-4 rounded-full inline-flex items-center gap-3 hover:border-cyanLight/40 hover:-translate-y-0.5 transition-all" style="border: 1px solid var(--glass-border)">
+            <i class="fa-solid fa-hand-holding-heart"></i> Pôle Solidaire
+        </a>
+    </div>
+
+    <div class="reveal delay-4 grid grid-cols-3 gap-6 sm:gap-12 max-w-lg w-full">
+        <div class="text-center">
+            <div class="stat-number text-3xl sm:text-4xl grad-text" data-target="120">0</div>
+            <div class="text-xs sm:text-sm mt-1" style="color: var(--text-muted)">jeunes accompagnés</div>
+        </div>
+        <div class="text-center border-x" style="border-color: var(--border)">
+            <div class="stat-number text-3xl sm:text-4xl grad-text" data-target="8">0</div>
+            <div class="text-xs sm:text-sm mt-1" style="color: var(--text-muted)">bénévoles actifs</div>
+        </div>
+        <div class="text-center">
+            <div class="stat-number text-3xl sm:text-4xl grad-text" data-target="30">0</div>
+            <div class="text-xs sm:text-sm mt-1" style="color: var(--text-muted)">actions solidaires</div>
+        </div>
+    </div>
+
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-xs animate-bounce" style="color: var(--text-muted)">
+        <i class="fa-solid fa-chevron-down"></i>
+    </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     MARQUEE
+══════════════════════════════════════════ -->
+<div class="marquee-section py-5 border-y overflow-hidden" style="border-color: var(--border); background: var(--bg-2)">
+    <div class="marquee-wrap">
+        <div class="marquee-track text-sm font-medium uppercase tracking-widest">
+            <span>Parcoursup</span><span class="text-cyanLight">·</span>
+            <span>Grand Oral</span><span class="text-cyanLight">·</span>
+            <span>Alternance</span><span class="text-cyanLight">·</span>
+            <span>Maraudes</span><span class="text-cyanLight">·</span>
+            <span>Réseau VLG</span><span class="text-cyanLight">·</span>
+            <span>Distributions alimentaires</span><span class="text-cyanLight">·</span>
+            <span>Mentorat</span><span class="text-cyanLight">·</span>
+            <span>Stage & Alternance</span><span class="text-cyanLight">·</span>
+            <span>Parcoursup</span><span class="text-cyanLight">·</span>
+            <span>Grand Oral</span><span class="text-cyanLight">·</span>
+            <span>Alternance</span><span class="text-cyanLight">·</span>
+            <span>Maraudes</span><span class="text-cyanLight">·</span>
+            <span>Réseau VLG</span><span class="text-cyanLight">·</span>
+            <span>Distributions alimentaires</span><span class="text-cyanLight">·</span>
+            <span>Mentorat</span><span class="text-cyanLight">·</span>
+            <span>Stage & Alternance</span><span class="text-cyanLight">·</span>
+        </div>
+    </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     QUI SOMMES-NOUS
+══════════════════════════════════════════ -->
+<section class="py-24 px-6 max-w-7xl mx-auto">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+
+        <div class="reveal-left">
+            <span class="text-cyanLight text-sm font-medium tracking-widest uppercase mb-4 block">Notre histoire</span>
+            <h2 class="font-display font-bold text-4xl md:text-5xl mb-6 leading-tight">Le collectif<br>de VLG</h2>
+            <p class="text-lg leading-relaxed mb-6" style="color: var(--text-soft)">
+                Belle Étoile est née en mars 2023 de la conviction que chaque jeune de Villeneuve-la-Garenne mérite un accompagnement de qualité — qu'il s'agisse de son orientation scolaire ou de ses conditions de vie.
+            </p>
+            <p class="leading-relaxed" style="color: var(--text-muted)">
+                Portée par des étudiants du territoire, l'association opère sur deux pôles complémentaires : l'éducation et la solidarité. Deux missions, une seule ambition : faire briller chaque étoile.
+            </p>
+        </div>
+
+        <div class="reveal-right grid grid-cols-2 gap-4">
+            <div class="glass-cyan p-6 rounded-2xl card-hover">
+                <i class="fa-solid fa-graduation-cap text-2xl text-cyanLight mb-4 block"></i>
+                <h3 class="font-display font-bold text-lg mb-2">Pôle Éducation</h3>
+                <p class="text-sm" style="color: var(--text-muted)">Ateliers, RDV personnalisés, mentorat pour l'orientation.</p>
+            </div>
+            <div class="glass p-6 rounded-2xl card-hover mt-8">
+                <i class="fa-solid fa-heart text-2xl text-cyanLight mb-4 block"></i>
+                <h3 class="font-display font-bold text-lg mb-2">Pôle Solidaire</h3>
+                <p class="text-sm" style="color: var(--text-muted)">Maraudes, distributions alimentaires et vestimentaires.</p>
+            </div>
+            <div class="glass p-6 rounded-2xl card-hover">
+                <i class="fa-brands fa-whatsapp text-2xl text-green-400 mb-4 block"></i>
+                <h3 class="font-display font-bold text-lg mb-2">Réseau VLG</h3>
+                <p class="text-sm" style="color: var(--text-muted)">Communauté étudiante locale pour s'entraider.</p>
+            </div>
+            <div class="glass-cyan p-6 rounded-2xl card-hover mt-8">
+                <i class="fa-solid fa-users text-2xl text-cyanLight mb-4 block"></i>
+                <h3 class="font-display font-bold text-lg mb-2">Annuaire Mentors</h3>
+                <p class="text-sm" style="color: var(--text-muted)">Des profils étudiants joignables directement.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="section-divider max-w-7xl mx-auto"></div>
+
+
+<!-- ══════════════════════════════════════════
+     PÔLE ORIENTATION
+══════════════════════════════════════════ -->
+<section id="orientation" class="py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+
+        <div class="reveal text-center mb-16">
+            <span class="text-cyanLight text-sm font-medium tracking-widest uppercase mb-4 block">Pôle n°1</span>
+            <h2 class="font-display font-bold text-4xl md:text-5xl mb-4">
+                Orientation & <span class="grad-text">Éducation</span>
+            </h2>
+            <p class="max-w-2xl mx-auto text-lg" style="color: var(--text-muted)">
+                Prends rendez-vous avec l'un de nos intervenants selon ta problématique. Chaque session est personnalisée, gratuite et bienveillante.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+
+            <!-- Parcoursup -->
+            <div class="reveal delay-1 rdv-card glass p-8 rounded-2xl card-hover flex flex-col">
+                <div class="w-12 h-12 rounded-xl bg-cyan-900/30 flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-file-signature text-xl text-cyanLight"></i>
+                </div>
+                <h3 class="font-display font-bold text-2xl mb-3">Parcoursup</h3>
+                <p class="text-sm leading-relaxed mb-8 flex-1" style="color: var(--text-muted)">
+                    Aide à la rédaction de la lettre de motivation, choix stratégique des vœux, compréhension de l'algorithme.
+                </p>
+                <div class="space-y-2 mb-8">
+                    <div class="flex items-center gap-2 text-xs" style="color: var(--text-muted)"><i class="fa-regular fa-clock text-cyanLight"></i> Sessions de 45 min</div>
+                    <div class="flex items-center gap-2 text-xs" style="color: var(--text-muted)"><i class="fa-solid fa-video text-cyanLight"></i> En ligne ou en présentiel</div>
+                </div>
+                <a href="#" onclick="alert('Lien Calendly Parcoursup à intégrer ici'); return false;"
+                   class="btn-glow bg-cyanLight text-marine font-display font-bold py-3 px-6 rounded-xl text-center text-sm block hover:-translate-y-0.5 transition-transform">
+                    <i class="fa-solid fa-calendar-plus mr-2"></i>Réserver un RDV Parcoursup
+                </a>
+            </div>
+
+            <!-- Grand Oral -->
+            <div class="reveal delay-2 rdv-card glass p-8 rounded-2xl card-hover flex flex-col">
+                <div class="w-12 h-12 rounded-xl bg-blue-900/30 flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-microphone-lines text-xl text-blue-400"></i>
+                </div>
+                <h3 class="font-display font-bold text-2xl mb-3">Grand Oral</h3>
+                <p class="text-sm leading-relaxed mb-8 flex-1" style="color: var(--text-muted)">
+                    Entraînement, gestion du stress, éloquence, choix de la problématique et structuration de l'exposé.
+                </p>
+                <div class="space-y-2 mb-8">
+                    <div class="flex items-center gap-2 text-xs" style="color: var(--text-muted)"><i class="fa-regular fa-clock text-blue-400"></i> Sessions de 1h</div>
+                    <div class="flex items-center gap-2 text-xs" style="color: var(--text-muted)"><i class="fa-solid fa-dumbbell text-blue-400"></i> Simulations d'oral</div>
+                </div>
+                <a href="#" onclick="alert('Lien Calendly Grand Oral à intégrer ici'); return false;"
+                   class="glass border border-blue-400/30 text-blue-300 hover:bg-blue-900/20 font-display font-bold py-3 px-6 rounded-xl text-center text-sm block hover:-translate-y-0.5 transition-all">
+                    <i class="fa-solid fa-calendar-plus mr-2"></i>Réserver un RDV Grand Oral
+                </a>
+            </div>
+
+            <!-- Alternance -->
+            <div class="reveal delay-3 rdv-card glass p-8 rounded-2xl card-hover flex flex-col">
+                <div class="w-12 h-12 rounded-xl bg-purple-900/30 flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-briefcase text-xl text-purple-400"></i>
+                </div>
+                <h3 class="font-display font-bold text-2xl mb-3">Stage & Alternance</h3>
+                <p class="text-sm leading-relaxed mb-8 flex-1" style="color: var(--text-muted)">
+                    Optimisation du CV, lettre de motivation, préparation aux entretiens et stratégie de candidature.
+                </p>
+                <div class="space-y-2 mb-8">
+                    <div class="flex items-center gap-2 text-xs" style="color: var(--text-muted)"><i class="fa-regular fa-clock text-purple-400"></i> Sessions de 30 min</div>
+                    <div class="flex items-center gap-2 text-xs" style="color: var(--text-muted)"><i class="fa-solid fa-file-lines text-purple-400"></i> Relecture de CV incluse</div>
+                </div>
+                <a href="#" onclick="alert('Lien Calendly Alternance à intégrer ici'); return false;"
+                   class="glass border border-purple-400/30 text-purple-300 hover:bg-purple-900/20 font-display font-bold py-3 px-6 rounded-xl text-center text-sm block hover:-translate-y-0.5 transition-all">
+                    <i class="fa-solid fa-calendar-plus mr-2"></i>Réserver un RDV Alternance
+                </a>
+            </div>
+        </div>
+
+        <!-- Comment ça marche -->
+        <div class="reveal glass rounded-3xl p-8 md:p-10">
+            <h3 class="font-display font-bold text-xl mb-8 text-center" style="color: var(--text-soft)">Comment ça marche ?</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div class="flex items-start gap-4">
+                    <div class="w-8 h-8 rounded-full bg-cyanLight text-marine text-sm font-bold flex items-center justify-center shrink-0">1</div>
+                    <div>
+                        <p class="font-medium mb-1">Choisis ton besoin</p>
+                        <p class="text-sm" style="color: var(--text-muted)">Parcoursup, Grand oral, Alternance — clique sur le bouton correspondant.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="w-8 h-8 rounded-full bg-cyanLight text-marine text-sm font-bold flex items-center justify-center shrink-0">2</div>
+                    <div>
+                        <p class="font-medium mb-1">Réserve ton créneau</p>
+                        <p class="text-sm" style="color: var(--text-muted)">Le calendrier Calendly te propose des disponibilités en temps réel.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="w-8 h-8 rounded-full bg-cyanLight text-marine text-sm font-bold flex items-center justify-center shrink-0">3</div>
+                    <div>
+                        <p class="font-medium mb-1">Reçois la confirmation</p>
+                        <p class="text-sm" style="color: var(--text-muted)">Un email récap avec le lien de visio ou l'adresse du rendez-vous.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="section-divider max-w-7xl mx-auto"></div>
+
+
+<!-- ══════════════════════════════════════════
+     PÔLE SOLIDAIRE
+══════════════════════════════════════════ -->
+<section id="solidaire" class="py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+
+            <div class="reveal-left order-2 md:order-1">
+                <span class="text-cyanLight text-sm font-medium tracking-widest uppercase mb-4 block">Pôle n°2</span>
+                <h2 class="font-display font-bold text-4xl md:text-5xl mb-6 leading-tight">
+                    Le Pôle <span class="grad-text">Solidaire</span>
+                </h2>
+                <p class="text-lg leading-relaxed mb-8" style="color: var(--text-soft)">
+                    Parce que la réussite passe aussi par la dignité. Belle Étoile s'engage auprès des familles de Villeneuve-la-Garenne et d'ailleurs — sur le terrain, chaque semaine.
+                </p>
+                <div class="space-y-3 mb-10">
+                    <div class="action-badge flex items-center gap-4 p-4">
+                        <div class="w-10 h-10 rounded-lg bg-cyanLight/10 flex items-center justify-center shrink-0"><i class="fa-solid fa-wheat-awn text-cyanLight text-sm"></i></div>
+                        <div>
+                            <p class="font-medium">Distributions alimentaires</p>
+                            <p class="text-sm" style="color: var(--text-muted)">Récoltes et redistribution de denrées aux familles dans le besoin</p>
+                        </div>
+                    </div>
+                    <div class="action-badge flex items-center gap-4 p-4">
+                        <div class="w-10 h-10 rounded-lg bg-cyanLight/10 flex items-center justify-center shrink-0"><i class="fa-solid fa-soap text-cyanLight text-sm"></i></div>
+                        <div>
+                            <p class="font-medium">Produits d'hygiène</p>
+                            <p class="text-sm" style="color: var(--text-muted)">Distribution de produits de première nécessité</p>
+                        </div>
+                    </div>
+                    <div class="action-badge flex items-center gap-4 p-4">
+                        <div class="w-10 h-10 rounded-lg bg-cyanLight/10 flex items-center justify-center shrink-0"><i class="fa-solid fa-person-walking text-cyanLight text-sm"></i></div>
+                        <div>
+                            <p class="font-medium">Maraudes citoyennes</p>
+                            <p class="text-sm" style="color: var(--text-muted)">Présence et soutien auprès des personnes sans-abri</p>
+                        </div>
+                    </div>
+                    <div class="action-badge flex items-center gap-4 p-4">
+                        <div class="w-10 h-10 rounded-lg bg-cyanLight/10 flex items-center justify-center shrink-0"><i class="fa-solid fa-shirt text-cyanLight text-sm"></i></div>
+                        <div>
+                            <p class="font-medium">Vêtements & Jouets</p>
+                            <p class="text-sm" style="color: var(--text-muted)">Collecte et redistribution auprès des familles</p>
+                        </div>
+                    </div>
+                </div>
+                <a href="mailto:contact@belletoile.fr"
+                   class="inline-flex items-center gap-3 border-2 border-cyanLight/40 hover:border-cyanLight text-cyanLight hover:bg-cyanLight hover:text-marine font-display font-bold py-3 px-8 rounded-full transition-all">
+                    <i class="fa-solid fa-hands-helping"></i> Rejoindre ou faire un don
+                </a>
+            </div>
+
+            <div class="reveal-right order-1 md:order-2">
+                <div class="relative">
+                    <div class="glass rounded-3xl overflow-hidden aspect-square flex flex-col items-center justify-center p-10 text-center relative">
+                        <div class="absolute inset-0 bg-gradient-to-br from-cyan-900/10 to-blue-900/05"></div>
+                        <i class="fa-solid fa-image text-5xl text-gray-600 mb-4 relative z-10"></i>
+                        <p class="text-sm relative z-10" style="color: var(--text-muted)">
+                            Photo d'une maraude ou distribution<br>
+                            <span class="text-xs opacity-60">(à remplacer par vos vraies photos)</span>
+                        </p>
+                    </div>
+                    <div class="absolute -bottom-4 -right-4 glass-cyan px-5 py-3 rounded-2xl">
+                        <div class="text-xs mb-0.5" style="color: var(--text-muted)">Actions en 2024</div>
+                        <div class="font-display font-bold text-2xl text-cyanLight">30+</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="section-divider max-w-7xl mx-auto"></div>
+
+
+<!-- ══════════════════════════════════════════
+     RÉSEAU ÉTUDIANTS VLG
+══════════════════════════════════════════ -->
+<section id="reseau" class="py-24 px-6">
+    <div class="max-w-3xl mx-auto">
+        <div class="reveal relative overflow-hidden glass rounded-3xl p-8 md:p-14">
+            <div class="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-16 -left-16 w-56 h-56 rounded-full bg-blue-700/10 blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10">
+                <div class="text-center mb-10">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-green-500/10 border border-green-400/20 mb-6">
+                        <i class="fa-brands fa-whatsapp text-3xl text-green-400"></i>
+                    </div>
+                    <h2 class="font-display font-bold text-3xl md:text-4xl mb-4">
+                        Rejoins le Réseau <span class="grad-text">Étudiants VLG</span>
+                    </h2>
+                    <p class="max-w-md mx-auto" style="color: var(--text-muted)">
+                        Intègre notre groupe d'entraide pour poser tes questions, trouver des bons plans et créer du réseau à Villeneuve-la-Garenne.
+                    </p>
+                </div>
+
+                <form id="reseau-form" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Prénom *</label>
+                            <input type="text" name="prenom" required class="form-input" placeholder="Ton prénom">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Nom *</label>
+                            <input type="text" name="nom" required class="form-input" placeholder="Ton nom">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Filière / Études actuelles *</label>
+                            <input type="text" name="filiere" required class="form-input" placeholder="Ex : BUT Info, Terminale STMG…">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Numéro WhatsApp *</label>
+                            <input type="tel" name="tel" required class="form-input" placeholder="06 XX XX XX XX">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-glow w-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-display font-bold py-4 rounded-xl hover:-translate-y-0.5 transition-transform text-base">
+                        <i class="fa-solid fa-paper-plane mr-2"></i>Je rejoins le réseau
+                    </button>
+                    <p class="text-center text-xs" style="color: var(--text-muted)">
+                        Tes informations ne seront utilisées que pour t'ajouter au groupe WhatsApp.
+                    </p>
+                </form>
+
+                <div id="reseau-success" class="hidden text-center py-6">
+                    <div class="w-16 h-16 rounded-full bg-green-500/20 border border-green-400/30 flex items-center justify-center mx-auto mb-4">
+                        <i class="fa-solid fa-check text-2xl text-green-400"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl mb-2">Demande envoyée !</h3>
+                    <p style="color: var(--text-muted)">Tu recevras une invitation WhatsApp très bientôt. Bienvenue dans le réseau 🌟</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="section-divider max-w-7xl mx-auto"></div>
+
+
+<!-- ══════════════════════════════════════════
+     ANNUAIRE — L'ÉQUIPE & MENTORS
+══════════════════════════════════════════ -->
+<section id="annuaire" class="py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+
+        <div class="reveal text-center mb-16">
+            <span class="text-cyanLight text-sm font-medium tracking-widest uppercase mb-4 block">L'Équipe</span>
+            <h2 class="font-display font-bold text-4xl md:text-5xl mb-4">
+                Mentors & <span class="grad-text">Bénévoles</span>
+            </h2>
+            <p class="max-w-xl mx-auto" style="color: var(--text-muted)">
+                Découvre les étudiants engagés qui t'accompagnent. Un simple clic pour les contacter.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+
+            <!-- Yacine -->
+            <div class="reveal delay-1 glass p-6 rounded-2xl card-hover flex flex-col items-center text-center">
+                <div class="profile-ring w-20 h-20 mb-4">
+                    <div class="profile-inner">
+                        <i class="fa-solid fa-user text-2xl" style="color: var(--text-muted)"></i>
+                    </div>
+                </div>
+                <h3 class="font-display font-bold text-lg">Yacine</h3>
+                <p class="text-cyanLight text-xs font-medium mb-1">Président & Mentor</p>
+                <p class="text-xs mb-5" style="color: var(--text-muted)">Diplômé ingénieur informatique</p>
+                <a href="mailto:yacine@belletoile.fr"
+                   class="mt-auto w-full glass border py-2.5 rounded-xl text-sm font-medium transition-all hover:text-cyanLight hover:border-cyanLight/40"
+                   style="border-color: var(--glass-border)">
+                    <i class="fa-regular fa-envelope mr-2 text-xs"></i>Contacter
+                </a>
+            </div>
+
+            <!-- Omar -->
+            <div class="reveal delay-2 glass p-6 rounded-2xl card-hover flex flex-col items-center text-center">
+                <div class="profile-ring w-20 h-20 mb-4">
+                    <div class="profile-inner">
+                        <i class="fa-solid fa-user text-2xl" style="color: var(--text-muted)"></i>
+                    </div>
+                </div>
+                <h3 class="font-display font-bold text-lg">Omar</h3>
+                <p class="text-cyanLight text-xs font-medium mb-1">Dev Web & Mentor</p>
+                <p class="text-xs mb-5" style="color: var(--text-muted)">BUT Informatique · Tech</p>
+                <a href="mailto:omar@belletoile.fr"
+                   class="mt-auto w-full glass border py-2.5 rounded-xl text-sm font-medium transition-all hover:text-cyanLight hover:border-cyanLight/40"
+                   style="border-color: var(--glass-border)">
+                    <i class="fa-regular fa-envelope mr-2 text-xs"></i>Contacter
+                </a>
+            </div>
+
+            <!-- Slot 1 -->
+            <div class="reveal delay-3 slot-dashed glass p-6 rounded-2xl card-hover flex flex-col items-center text-center border-dashed border-2 opacity-60" style="border-color: var(--border)">
+                <div class="w-20 h-20 rounded-full border-2 border-dashed mb-4 flex items-center justify-center" style="border-color: var(--border)">
+                    <i class="fa-solid fa-plus text-xl" style="color: var(--text-muted)"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg" style="color: var(--text-muted)">Bientôt</h3>
+                <p class="text-xs mb-5" style="color: var(--text-muted)">Un nouveau mentor</p>
+                <a href="#reseau" class="mt-auto w-full text-center border border-dashed py-2.5 rounded-xl text-sm font-medium hover:text-cyanLight hover:border-cyanLight/40 transition-all"
+                   style="border-color: var(--border); color: var(--text-muted)">Rejoindre</a>
+            </div>
+
+            <!-- Slot 2 -->
+            <div class="reveal delay-4 slot-dashed glass p-6 rounded-2xl card-hover flex flex-col items-center text-center border-dashed border-2 opacity-30" style="border-color: var(--border)">
+                <div class="w-20 h-20 rounded-full border-2 border-dashed mb-4 flex items-center justify-center" style="border-color: var(--border)">
+                    <i class="fa-solid fa-plus text-xl" style="color: var(--text-muted)"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg" style="color: var(--text-muted)">Bientôt</h3>
+                <p class="text-xs mb-5" style="color: var(--text-muted)">Un nouveau mentor</p>
+                <a href="#reseau" class="mt-auto w-full text-center border border-dashed py-2.5 rounded-xl text-sm font-medium hover:text-cyanLight hover:border-cyanLight/40 transition-all"
+                   style="border-color: var(--border); color: var(--text-muted)">Rejoindre</a>
+            </div>
+        </div>
+
+        <div class="reveal mt-12 text-center">
+            <p class="mb-4" style="color: var(--text-muted)">Tu es étudiant(e) et tu veux partager ton expérience ?</p>
+            <a href="mailto:contact@belletoile.fr?subject=Devenir mentor Belle Étoile"
+               class="inline-flex items-center gap-2 text-cyanLight hover:text-white border border-cyanLight/30 hover:border-cyanLight/60 px-6 py-3 rounded-full text-sm font-medium transition-all">
+                <i class="fa-solid fa-star text-xs"></i> Devenir mentor
+            </a>
+        </div>
+    </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer class="border-t" style="border-color: var(--border); background: var(--footer-bg)">
+    <div class="max-w-7xl mx-auto px-6 py-14">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-12">
+
+            <div>
+                <div class="flex items-center gap-3 mb-4">
+                    <i class="fa-solid fa-star text-cyanLight star-pulse"></i>
+                    <span class="font-display font-bold text-lg tracking-widest uppercase">Belle Étoile</span>
+                </div>
+                <p class="text-sm leading-relaxed" style="color: var(--text-muted)">
+                    Association loi 1901 fondée en mars 2023.<br>
+                    Éducation & Solidarité à Villeneuve-la-Garenne.
+                </p>
+            </div>
+
+            <div>
+                <h4 class="font-display font-bold text-sm uppercase tracking-widest mb-4" style="color: var(--text-muted)">Navigation</h4>
+                <ul class="space-y-2 text-sm" style="color: var(--text-muted)">
+                    <li><a href="#orientation" class="hover:text-cyanLight transition-colors">Pôle Orientation</a></li>
+                    <li><a href="#solidaire"   class="hover:text-cyanLight transition-colors">Pôle Solidaire</a></li>
+                    <li><a href="#reseau"      class="hover:text-cyanLight transition-colors">Réseau Étudiants VLG</a></li>
+                    <li><a href="#annuaire"    class="hover:text-cyanLight transition-colors">L'Équipe & Mentors</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-display font-bold text-sm uppercase tracking-widest mb-4" style="color: var(--text-muted)">Nous contacter</h4>
+                <ul class="space-y-3 text-sm" style="color: var(--text-muted)">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot text-cyanLight mt-0.5"></i>
+                        13 Avenue du Ponant<br>92390 Villeneuve-la-Garenne
+                    </li>
+                    <li>
+                        <a href="mailto:contact@belletoile.fr" class="flex items-center gap-3 hover:text-cyanLight transition-colors">
+                            <i class="fa-regular fa-envelope text-cyanLight"></i>
+                            contact@belletoile.fr
+                        </a>
+                    </li>
+                </ul>
+                <div class="flex gap-4 mt-5">
+                    <a href="#" class="w-9 h-9 glass rounded-lg flex items-center justify-center hover:text-white transition-all" style="color: var(--text-muted)" title="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#" class="w-9 h-9 glass rounded-lg flex items-center justify-center hover:text-white transition-all" style="color: var(--text-muted)" title="LinkedIn">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="border-t pt-6 flex flex-col sm:flex-row justify-between items-center gap-2" style="border-color: var(--border)">
+            <p class="text-xs" style="color: var(--text-muted)">© 2026 Association Belle Étoile. Tous droits réservés.</p>
+            <p class="text-xs" style="color: var(--text-muted)">Conçu & développé par <span style="color: var(--text-soft)">Omar</span></p>
+        </div>
+    </div>
+</footer>
+
+
+<!-- ══════ SCRIPT ══════ -->
+<script src="script.js"></script>
+</body>
+</html>
